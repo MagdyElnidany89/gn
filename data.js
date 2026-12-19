@@ -3,7 +3,7 @@
 window.APP_DATA = {
  "app": {
   "id": "gn",
-  "name": "GN",
+  "name": "G. KN ⚕️",
   "subtitle": "مراجعة الشباتر",
   "theme": "#0f3637"
  },
