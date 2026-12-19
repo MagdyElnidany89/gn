@@ -284,7 +284,7 @@
   function chapterHead(ch) {
     return '<div class="chead"><h1>' + esc(ch.en) + '</h1>' +
       '<span class="ar">' + esc(ch.ar) + '</span>' +
-      '<span class="pages">' + ch.pages + ' صفحة</span></div>';
+      (ch.pages ? '<span class="pages">' + ch.pages + ' صفحة</span>' : '') + '</div>';
   }
 
   function tabsHtml(chId, active) {
@@ -349,10 +349,10 @@
         emptyBox('شابتر جاهز لحد دلوقتي. أول ما ينزل شابتر، هيظهر هنا بنفس شكل باقي التطبيقات.', '0');
     } else {
       var ready = CHAPTERS.filter(function (c) { return c.ready; }).length;
-      html += '<p class="lead">' + (ready === CHAPTERS.length
+      html += '<p class="lead">' + esc(APP.lead || (ready === CHAPTERS.length
         ? 'كل الشباتر جاهزة.'
         : (ready ? 'شابتر جاهز من ' + CHAPTERS.length + '. الباقي بيتجهز واحد ورا التاني.'
-                 : 'الشباتر لسه بتتجهز. أول ما ينزل شابتر هيظهر هنا.')) + '</p>' +
+                 : 'الشباتر لسه بتتجهز. أول ما ينزل شابتر هيظهر هنا.'))) + '</p>' +
         '<ul class="chapters">';
 
       CHAPTERS.forEach(function (ch) {
@@ -362,8 +362,8 @@
           '<div class="ar">' + esc(ch.ar) + '</div>' +
           (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') +
           '</div>' +
-          '<div class="meta"><span class="pages">' + ch.pages + ' صفحة</span>' +
-          '<span class="badge">' + (ch.ready ? 'جاهز' : 'قريبًا') + '</span></div>' +
+          '<div class="meta">' + (ch.pages ? '<span class="pages">' + ch.pages + ' صفحة</span>' : '') +
+          '<span class="badge">' + esc(ch.badge || (ch.ready ? 'جاهز' : 'قريبًا')) + '</span></div>' +
           '</a></li>';
       });
 
@@ -436,8 +436,8 @@
 
     if (!lessons.length) {
       html += '<h2 class="sec">الدرس الصوتي</h2>' +
-        '<p class="hint">لسه مفيش دروس صوتية في الشابتر ده.</p>' +
-        emptyBox('أول ما ينزل الصوت، هتلاقيه هنا.', '0');
+        '<p class="hint">الدروس لسه بتنزل.</p>' +
+        emptyBox('أول ما تنزل الدروس، هتلاقيها هنا.', '0');
     } else {
       html += '<h2 class="sec">الدرس الصوتي</h2>' +
         '<p class="hint">' + (lessons.length > 1
