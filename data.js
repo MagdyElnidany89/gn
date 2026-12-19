@@ -6,8 +6,7 @@ window.APP_DATA = {
   "id": "gn",
   "name": "G. KN \u2695\ufe0f",
   "subtitle": "مراجعة الشباتر",
-  "theme": "#0f3637",
-  "lead": "الدروس لسه بتنزل، وأول ما تنزل هتلاقيها هنا."
+  "theme": "#0f3637"
  },
  "chapters": [
   {
