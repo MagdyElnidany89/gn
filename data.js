@@ -1,5 +1,6 @@
-/* G. KN data — sections and their content. Add to "chapters" and add the matching
-   section object here; the app fills in the rest. */
+/* G. KN data — sections, the topics inside them, and their content.
+   Add a section to "chapters", give it a "parts" list of topics, and add each
+   topic's own object here; the app fills in the rest. */
 window.APP_DATA = {
  "app": {
   "id": "gn",
@@ -12,7 +13,7 @@ window.APP_DATA = {
   {
    "id": "islam",
    "en": "Islam",
-   "ar": "ما لا يسع المسلم جهله",
+   "ar": "",
    "ready": true,
    "badge": "قريبًا"
   }
@@ -20,7 +21,17 @@ window.APP_DATA = {
  "islam": {
   "id": "islam",
   "en": "Islam",
-  "ar": "ما لا يسع المسلم جهله"
+  "ar": "",
+  "parts": [
+   {
+    "id": "malam",
+    "en": "ما لا يسع المسلم جهله",
+    "ar": "",
+    "author": "الشيخ سامح الجنداوي",
+    "ready": true,
+    "badge": "قريبًا"
+   }
+  ]
  },
- "version": "1.2.0"
+ "version": "1.3.0"
 };

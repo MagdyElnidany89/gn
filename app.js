@@ -271,7 +271,7 @@
 
   function parentHash() {
     var p = route();
-    if (p.length > 1) return '#/' + p[0];
+    if (p.length > 1) return '#/' + p.slice(0, -1).join('/');
     return '#/';
   }
 
@@ -283,7 +283,7 @@
   /* ---------------- shared fragments ---------------- */
   function chapterHead(ch) {
     return '<div class="chead"><h1>' + esc(ch.en) + '</h1>' +
-      '<span class="ar">' + esc(ch.ar) + '</span>' +
+      (ch.ar ? '<span class="ar">' + esc(ch.ar) + '</span>' : '') +
       (ch.pages ? '<span class="pages">' + ch.pages + ' صفحة</span>' : '') + '</div>';
   }
 
@@ -373,6 +373,27 @@
     html += installHtml();
     app.innerHTML = html;
     wireInstall();
+  }
+
+  /* ---------------- a section that holds topics ---------------- */
+  function renderTopics(ch, C) {
+    setBar(ch.en, true);
+    var html = chapterHead(ch) +
+      '<p class="lead">اختار الموضوع.</p>' +
+      '<ul class="chapters">';
+    C.parts.forEach(function (t) {
+      var by = [t.ar, t.author].filter(Boolean).join(' · ');
+      html += '<li><a class="chap ' + (t.ready ? 'ready' : 'soon') + '" href="#/' + ch.id + '/' + t.id + '">' +
+        '<div class="body"><div class="nm">' + esc(t.en) + '</div>' +
+        (by ? '<div class="ar">' + esc(by) + '</div>' : '') +
+        (t.sub ? '<div class="sub">' + esc(t.sub) + '</div>' : '') +
+        '</div>' +
+        '<div class="meta">' + (t.pages ? '<span class="pages">' + t.pages + ' صفحة</span>' : '') +
+        '<span class="badge">' + esc(t.badge || (t.ready ? 'جاهز' : 'قريبًا')) + '</span></div>' +
+        '</a></li>';
+    });
+    html += '</ul>';
+    app.innerHTML = html;
   }
 
   /* ---------------- chapter: lesson ---------------- */
@@ -812,6 +833,22 @@
     var ch = CHAPTERS.filter(function (c) { return c.id === p[0]; })[0];
     if (!ch) { renderNotFound(); paintDock(); return; }
     var C = content(ch.id);
+    if (ch.ready && C && C.parts && C.parts.length) {
+      if (!p[1]) { renderTopics(ch, C); paintDock(); return; }
+      var topic = C.parts.filter(function (x) { return x.id === p[1]; })[0];
+      if (!topic) { renderNotFound(); paintDock(); return; }
+      var vch = { id: ch.id + '/' + topic.id, en: topic.en,
+                  ar: [topic.ar, topic.author].filter(Boolean).join(' · '), pages: topic.pages };
+      var TC = content(topic.id) || topic;
+      var ttab = p[2] || 'lesson';
+      if (ttab === 'lesson') renderLesson(vch, TC);
+      else if (ttab === 'cards') renderCards(vch, TC);
+      else if (ttab === 'exam') renderExam(vch, TC);
+      else if (ttab === 'summary') renderSummary(vch, TC);
+      else renderNotFound();
+      paintDock();
+      return;
+    }
     if (ch.ready && C) {
       var tab = p[1] || 'lesson';
       if (tab === 'lesson') renderLesson(ch, C);
