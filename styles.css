@@ -146,6 +146,15 @@ h2.sec:first-child{margin-top:8px}
 .ptext .ptxt p{margin:0 0 16px; text-align:left; unicode-bidi:plaintext}
 .ptext .ptxt p:last-child{margin-bottom:0}
 
+/* ---------- a part's questions ---------- */
+.qbox{
+  margin:12px 0 0; padding:14px 16px; background:var(--card2);
+  border:1.5px solid var(--line); border-radius:16px;
+}
+.qbox .qq{margin:0 0 8px; font-size:17px; font-weight:800; line-height:1.6; text-align:left; unicode-bidi:plaintext}
+.qbox .qa{margin:0 0 20px; font-size:16.5px; line-height:1.9; text-align:left; unicode-bidi:plaintext}
+.qbox .qa:last-child{margin-bottom:0}
+
 /* ---------- six questions ---------- */
 .six{list-style:none; margin:10px 0 0; padding:0}
 .six li{

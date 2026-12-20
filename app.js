@@ -441,6 +441,21 @@
       '</div>';
   }
 
+  function partsCount(n) {
+    if (n === 1) return 'جزء واحد';
+    if (n === 2) return 'جزئين';
+    if (n >= 3 && n <= 10) return n + ' أجزاء';
+    return n + ' جزء';
+  }
+
+  // The part's questions, rendered from the markdown as sent.
+  function questionsHtml(l) {
+    var q = l.q;
+    if (!q || !q.html) return '';
+    return (q.head ? '<h2 class="sec">' + esc(q.head) + '</h2>' : '') +
+      '<div class="qbox">' + q.html + '</div>';
+  }
+
   // The script sits behind a tap, word for word: one paragraph per entry.
   function scriptHtml(l) {
     var ps = l.text || [];
@@ -460,11 +475,11 @@
       html += '<h2 class="sec">الدرس الصوتي</h2>' +
         emptyBox('', '0');
     } else {
-      html += '<h2 class="sec">الدرس الصوتي</h2>' +
-        '<p class="hint">' + (lessons.length > 1
-          ? 'جزئين، بالمصري. أول ما تشغّل واحد، التاني بيقف لوحده.'
-          : 'جزء واحد لحد دلوقتي، بالمصري.') + '</p>' +
-        lessons.map(function (l) { return playerHtml(l) + scriptHtml(l); }).join('') +
+      html += '<h2 class="sec">' + (lessons.length > 1 ? 'الأجزاء الصوتية' : 'الدرس الصوتي') + '</h2>' +
+        '<p class="hint">' + partsCount(lessons.length) + '، بالمصري. أول ما تشغّل واحد، الباقي بيقف لوحده.</p>' +
+        lessons.map(function (l) {
+          return playerHtml(l) + scriptHtml(l) + questionsHtml(l);
+        }).join('') +
         sixHtml(C) + (more ? continueHtml(ch, C) : '');
     }
 
