@@ -77,14 +77,17 @@
     el.playbackRate = rate;
     el.setAttribute('playsinline', '');
     if (mediaHost) mediaHost.appendChild(el);   // stays in the document across routes
-    var p = { id: l.id, chId: chId, lesson: l, el: el, ui: null, resumeAt: null, lastSave: 0 };
+    var p = { id: l.id, chId: chId, lesson: l, el: el, ui: null, resumeAt: null, lastSave: 0,
+      hash: l.hash || null };   // the route its own player lives on
     wire(p);
     return p;
   }
 
-  function playersFor(chId) {
+  // A topic's content lives under its own id, not the section's, so the caller
+  // hands its content object in.
+  function playersFor(chId, C) {
     if (sets[chId]) return sets[chId];
-    var C = content(chId);
+    C = C || content(chId);
     var lessons = (C && C.lessons) || [];
     var list = lessons.map(function (l) { return makePlayer(chId, l); });
     sets[chId] = list;
@@ -222,8 +225,10 @@
   function paintDock() {
     var cur = playing();
     var parts = route();
-    var onLesson = cur && parts[0] === cur.chId && (parts.length === 1 || parts[1] === 'lesson');
-    if (cur && !onLesson) {
+    // the dock shows only when the part is playing away from its own page
+    var onOwn = cur && (cur.hash ? location.hash === cur.hash
+      : (parts[0] === cur.chId && (parts.length === 1 || parts[1] === 'lesson')));
+    if (cur && !onOwn) {
       dock.hidden = false;
       document.body.classList.add('has-dock');
       dockTitle.textContent = cur.lesson.title;
@@ -245,7 +250,8 @@
 
   dockOpen.addEventListener('click', function () {
     var cur = playing();
-    if (cur && cur.chId) location.hash = '#/' + cur.chId;
+    if (cur && cur.hash) location.hash = cur.hash;
+    else if (cur && cur.chId) location.hash = '#/' + cur.chId;
     else location.hash = '#/';
   });
 
@@ -343,7 +349,7 @@
       html += '<ul class="chapters">';
 
       CHAPTERS.forEach(function (ch) {
-        var sub = homeSub(ch);
+        var sub = homeSub(ch) || ch.sub || '';
         html += '<li><a class="chap ' + (ch.ready ? 'ready' : 'soon') + '" href="#/' + ch.id + '">' +
           '<div class="body"><div class="nm">' + esc(ch.en) + '</div>' +
           '<div class="ar">' + esc(ch.ar) + '</div>' +
@@ -435,10 +441,20 @@
       '</div>';
   }
 
+  // The script sits behind a tap, word for word: one paragraph per entry.
+  function scriptHtml(l) {
+    var ps = l.text || [];
+    if (!ps.length) return '';
+    return '<details class="ptext"><summary>نص الجزء</summary>' +
+      '<div class="ptxt">' + ps.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div></details>';
+  }
+
   function renderLesson(ch, C) {
     setBar('الدرس · ' + ch.en, true);
     var lessons = C.lessons || [];
-    var html = tabsHtml(ch.id, 'lesson') + chapterHead(ch);
+    // cards, an exam and a summary only get their tabs when there is one
+    var more = !!((C.cards && C.cards.length) || (C.exam && C.exam.length) || C.summary);
+    var html = (more ? tabsHtml(ch.id, 'lesson') : '') + chapterHead(ch);
 
     if (!lessons.length) {
       html += '<h2 class="sec">الدرس الصوتي</h2>' +
@@ -447,17 +463,17 @@
       html += '<h2 class="sec">الدرس الصوتي</h2>' +
         '<p class="hint">' + (lessons.length > 1
           ? 'جزئين، بالمصري. أول ما تشغّل واحد، التاني بيقف لوحده.'
-          : 'بالمصري. أول ما تشغّل جزء، التاني بيقف لوحده.') + '</p>' +
-        lessons.map(playerHtml).join('') +
-        sixHtml(C) + continueHtml(ch, C);
+          : 'جزء واحد لحد دلوقتي، بالمصري.') + '</p>' +
+        lessons.map(function (l) { return playerHtml(l) + scriptHtml(l); }).join('') +
+        sixHtml(C) + (more ? continueHtml(ch, C) : '');
     }
 
     app.innerHTML = html;
-    if (lessons.length) mountPlayers(ch.id);
+    if (lessons.length) mountPlayers(C.id || ch.id, C);
   }
 
-  function mountPlayers(chId) {
-    var list = playersFor(chId);
+  function mountPlayers(chId, C) {
+    var list = playersFor(chId, C);
     list.forEach(function (p) { p.ui = null; });
     var secs = app.querySelectorAll('.player');
     Array.prototype.forEach.call(secs, function (sec) {
