@@ -1,6 +1,6 @@
 /* GN — app shell cache: network first, cache only when the network fails.
    Audio and the PDF stay on the network (range requests). */
-var CACHE = 'gn-v5';
+var CACHE = 'gn-v6';
 var PREFIX = 'gn-';
 
 var SHELL = [

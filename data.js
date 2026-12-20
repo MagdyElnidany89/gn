@@ -67,7 +67,7 @@ window.APP_DATA = {
    },
    {
     "id": "islam-p2",
-    "title": "الجزء 2",
+    "title": "الجزء 2، الإيمان بالله: التوحيد والفطرة",
     "desc": "",
     "dur": "15:10",
     "src": "audio/islam-part-02.mp3",
@@ -96,7 +96,7 @@ window.APP_DATA = {
    },
    {
     "id": "islam-p3",
-    "title": "الجزء 3",
+    "title": "الجزء 3، توحيد الربوبية: دليل الفطرة والمخلوقات",
     "desc": "",
     "dur": "9:38",
     "src": "audio/islam-part-03.mp3",
@@ -123,7 +123,7 @@ window.APP_DATA = {
    },
    {
     "id": "islam-p4",
-    "title": "الجزء 4",
+    "title": "الجزء 4، توحيد الربوبية: دليل العقل وإجماع الأمم",
     "desc": "",
     "dur": "11:53",
     "src": "audio/islam-part-04.mp3",
@@ -147,7 +147,7 @@ window.APP_DATA = {
    },
    {
     "id": "islam-p5",
-    "title": "الجزء 5",
+    "title": "الجزء 5، توحيد الألوهية والغلو في الصالحين",
     "desc": "",
     "dur": "11:12",
     "src": "audio/islam-part-05.mp3",
